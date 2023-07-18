@@ -7,3 +7,25 @@ Alternatively, you can compose the song entirely using the integrated tracker in
 Here's a quick overview of the user interface.
 
 ![sointu](https://github.com/vsariola/sointu/assets/5684185/ffacefb7-51a8-4d9d-b0d8-4448ae706ea8)
+
+# Keyboard shortcuts
+
+| Key    | Effect                    |
+|--------|---------------------------|
+| <      | Octave down               |
+| >      | Octave up                 |
+| Space  | Toggle playing            |
+| F1     | Focus order editor        |
+| F2     | Focus track editor        |
+| F3     | Focus instrument editor   |
+| F5     | Play with cursor tracking |
+| F6     | Play without tracking     |
+| F8     | Stop playing              |
+| Ctrl-C | Copy                      |
+| Ctrl-V | Paste                     |
+| Ctrl-N | New song                  |
+| Ctrl-O | Open song                 |
+| Ctrl-S | Save song                 |
+| Ctrl-X | Cut                       |
+| Ctrl-Y | Redo                      |
+| Ctrl-Z | Undo                      |
