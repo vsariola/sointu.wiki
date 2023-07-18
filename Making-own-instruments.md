@@ -1,4 +1,4 @@
-# How sointu works under the hood?
+# Sointu virtual machine
 
 Let's start with a simple example how one would make an instrument in a modular synthesizer, visualized as a graph:
 
@@ -10,7 +10,7 @@ graph LR;
     Delay-->Out;
 ```
 
-Sointu adopts terminology from 4klang and calls each of the nodes of this graph a "unit". For, we will assume all unit inputs and outputs mono signals and worry about [stereo signals](#Stereo-signals) later. To synthesize such an instrument, sointu uses a stack-based virtual machine, where the byte code is executed once per sample. The instructions for the previous example:
+Sointu adopts terminology from 4klang and calls each of the nodes of this graph a "unit". For now, we will assume all unit inputs and outputs mono signals and worry about [stereo signals](#Stereo-signals) later. To synthesize such an instrument, sointu uses a stack-based virtual machine, where the byte code is executed once per sample. The instructions for the previous example:
 
 ```
                        // stack: <empty>
@@ -20,6 +20,8 @@ mulp                   // stack: envelope*oscillator
 delay                  // stack: delay(envelope*oscillator)
 out                    // stack: <empty>
 ```
+
+The comments show the contents of the stack, with the top-most element on the left.
 
 Notice "mulp"; there is an another closely related instruction "mul". The p in the end stands for pop: "mulp" pops the top of the stack and replaces the new top of the stack with the product of the two signals, while "mul" just replaces the top of the stack with the product of the two topmost signals.
 
@@ -48,7 +50,51 @@ In sointu, the stereo bit is encoded in the least significant bit of the command
 
 The instruction encodings are split into two streams, because this compresses better: for many units, values 0, 64, 128 are good "off/neutral/on" values, so grouping them into one stream compresses best.
 
-In the compiled version of the song, the meaning of the bytes in the command stream depends on the patch: only units that are used at least once are included in the jump table of the virtual machine.
+In the compiled version of the song, the meaning of the bytes in the command stream depends on the patch: only units that are used at least once are included in the jump table of the virtual machine. Thus, a simple way to optimize the size of your patch is try to use as few different units as possible.
+
+# Units
+
+## Stack manipulation and arithmetic
+
+| Unit     | Stereo/mono | Stack before     | Stack after             |
+|----------|-------------|------------------|-------------------------|
+| add      | mono        | a, b, ...        | a + b, b, ...           |
+| add      | stereo      | a, b, c, d, ...  | a + c, b + d, c, d, ... |
+| addp     | mono        | a, b, ...        | a + b, ...              |
+| addp     | stereo      | a, b, c, d, ...  | a + c, b + d, ...       |
+| mul      | mono        | a, b, ...        | a * b, b, ...           |
+| mul      | stereo      | a, b, c, d, ...  | a * c, b * d, c, d, ... |
+| mulp     | mono        | a, b, ...        | a * b, ...              |
+| mulp     | stereo      | a, b, c, d, ...  | a * c, b * d, ...       |
+| pop      | mono        | a, ...           | ...                     |
+| pop      | stereo      | a, b, ...        | ...                     |
+| push     | mono        | a, ...           | a, a, ...               |
+| push     | stereo      | a, b, ...        | a, b, a, b, ...         |
+| xch      | mono        | a, b, ...        | b, a, ...               |
+| xch      | stereo      | a, b, c, d, ...  | c, d, a, b, ...         |
+
+## Signal sources
+
+### Envelope
+
+The envelope unit pushes a linear Attack/Decay/Sustain/Release envelope on stack. Stereo version of the unit pushes the same envelope value twice on the stack. The envelope is triggered by Note ON events and sustained until a Note OFF event occurs.
+
+### Oscillator
+
+The oscillator unit is a simple oscillator, oscillating at the frequency defined by the current triggered note. Parameters:
+
+- **Type**. Sine, trisaw, pulse, gate or sample. 
+- **Transpose**. Controls the transpose of the oscillator, in semitones. 64 = neutral.
+- **Detune**. Detuning of the oscillator. Note that in the stereo oscillator, the detune is reversed for the other channel, so if left channel is -0.1 semitones, the right channel is +0.1 semitones. 0 = -1 semitone, 64 = neutral, 128 = +1 semitone.
+- **Phase**. Starting phase of the oscillator. 0 = 128 = phase offset of full period
+- **Color**. Meaning of the color parameter depends of the type oscillator: 1) Sine: 128 = pure sine wave, < 128 = the sine wave is squeezed into part of the period, followed by 0s. 2) Trisaw: 64 = triangle wave, 0 = left saw tooth wave, 128 = right saw tooth wave. 3) Pulse: color controls the duty cycle of the pulse wave. 4) Gate: color is the bit pattern of 1s and 0s. 5) Sample: no effect.
+- **Shape**. The oscillator wave is distorted by a wave shaping function, where the amount of wave shaping depends on shape. The actual function is `x*a/(1-a+(2*a-1)*abs(x))`, where `x` is the signal and `a` is `shape / 128.0`. 64 = neutral (the equation reduces to just `x`).
+- **Gain**. 128 = 1.0, 0 = 0.0
+
+When the oscillator type is sample, it produces one of the samples from the gm.dls file. Gm.dls is a file, which comes preinstalled with Windows. Sointu loads the file entirely in memory. It contains 16-bit PCM mono samples values. Internally, sointu reuses the color parameter as an index to a table, where each entry is 8 bytes: 4 bytes to define the offset within gm.dls file where the sample starts, 2 bytes to define the loop start point and 2 bytes to define loop length of the sample.
+
+
+
 
 
 
