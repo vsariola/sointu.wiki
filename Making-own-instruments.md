@@ -150,15 +150,33 @@ Adds the current signal to chosen global port (master, aux1, aux2 or aux3), then
 - **Gain**. 128 = 1.0, 0 = 0.0
 - **Channel**. Global port, numbered from 0-7: master L(eft), master R(ight), aux1 L, aux1 R, aux2 L, aux2 R, aux3 L, and aux3 R.
 
+## Effects
 
+### Gain
 
+Mono version changes the stack as `x -> x*g`, stereo version `l r -> l*g r*g`
 
+- **Gain**. 128 = 1.0, 0 = 0.0
 
+### Invgain
 
+Mono version changes the stack as `x -> x/g`, stereo version `l r -> l/g r/g`
 
+- **Gain**. 128 = 1.0, 0 = 0.0
 
+### Crush
 
+Mono version changes the stack as `x -> e*int(x/e)` and the stereo version as `l r -> e*int(l/e) e*int(r/e)`, where `e=2**(-24*resolution)`
 
+- **Resolution**. 0 = 0 bits, 128 = 24 bits
+
+### Clip
+
+Mono version changes the stack as `x -> min(max(x,-1),1)` and the stereo version as `l r -> min(max(l,-1),1) min(max(r,-1),1)`.
+
+### Compressor
+
+Mono version pushes g on stack, where g is a suitable gain for the signal. You can either MULP to compress the signal or SEND it to a GAIN somewhere else for compressor side-chaining. Stereo version push g g on stack, where g is calculated based on l^2 + r^2 signal i.e. the sum of energy of both left and right channels.
 
 
 
