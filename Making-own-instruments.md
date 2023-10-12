@@ -75,6 +75,8 @@ In the compiled version of the song, the meaning of the bytes in the command str
 
 ## Signal sources
 
+All the signal sources push new signals on the stack.
+
 ### Envelope
 
 The envelope unit pushes a linear Attack/Decay/Sustain/Release envelope on stack. Stereo version of the unit pushes the same envelope value twice on the stack. The envelope is triggered by Note ON events and sustained until a Note OFF event occurs.
@@ -92,6 +94,68 @@ The oscillator unit is a simple oscillator, oscillating at the frequency defined
 - **Gain**. 128 = 1.0, 0 = 0.0
 
 When the oscillator type is sample, it produces one of the samples from the gm.dls file. Gm.dls is a file, which comes preinstalled with Windows. Sointu loads the file entirely in memory. It contains 16-bit PCM mono samples values. Internally, sointu reuses the color parameter as an index to a table, where each entry is 8 bytes: 4 bytes to define the offset within gm.dls file where the sample starts, 2 bytes to define the loop start point and 2 bytes to define loop length of the sample.
+
+### Noise
+
+Produces noise using a central random number generator, so won't produce exactly same output every time note is triggered.
+
+- **Shape**. The noise is distorted by a wave shaping function, where the amount of wave shaping depends on shape. The actual function is `x*a/(1-a+(2*a-1)*abs(x))`, where `x` is the signal and `a` is `shape / 128.0`. 64 = neutral (the equation reduces to just `x`).
+- **Gain**. 128 = 1.0, 0 = 0.0
+
+### Loadval
+
+Pushes a given value in the range from -1.0 to 1.0 on stack.
+
+- **Value**. 0 = -1.0, 64 = 0.0, 128 = 1.0
+
+### Receive
+
+Can be targeted by a send to receive a signal from somewhere else in the patch. Has no parameters; pushes the received mono or stereo signal on stack.
+
+### In
+
+Reads and zeroes a global input/output port and pushes the value on stack. There are 8 global ports, numbered from 0-7: master L(eft), master R(ight), aux1 L, aux1 R, aux2 L, aux2 R, aux3 L, and aux3 R.
+
+## Signal sinks
+
+All the signal sinks consume signals from the stack.
+
+### Send
+
+Sends the signal to another location in the patch, to modulate other units using the signal.
+
+- **Amount**. A gain that is applied to the signal before adding it to the target. 0 = -1.0, 64 = 0.0, 128 = 1.0
+- **Voice**. Which voice of the targeted instrument should be modulated. 0 has a special meaning: for an instrument that modulates itself, 0 means that each voice of that instrument modulates itself. For cross-instruments modulations, 0 means "all" i.e. modulate all the voices of that instrument. Internally, "all" gets compiled into multiple sends, one per voice modulated.
+- **Target**. Which unit (of which instrument) is modulated.
+- **Port**. Which port of the targeted unit is modulated. Most ports correspond to the parameters of the unit, but some units have additional ports that affect their behavior.
+- **Sendpop**. If the signal should be removed from the stack after it is sent.
+
+### Out
+
+Adds the current signal to the master output, then removes it from the stack.
+
+- **Gain**. 128 = 1.0, 0 = 0.0
+
+### Outaux
+
+Adds the current signal to the master and aux1 outputs, then removes it from the stack.
+
+- **Outgain**. The gain for the master channel. 128 = 1.0, 0 = 0.0
+- **Auxgain**. The gain for the aux1 channel. 128 = 1.0, 0 = 0.0
+
+### Aux
+
+Adds the current signal to chosen global port (master, aux1, aux2 or aux3), then removes it from the stack.
+
+- **Gain**. 128 = 1.0, 0 = 0.0
+- **Channel**. Global port, numbered from 0-7: master L(eft), master R(ight), aux1 L, aux1 R, aux2 L, aux2 R, aux3 L, and aux3 R.
+
+
+
+
+
+
+
 
 
 
