@@ -164,6 +164,12 @@ Mono version changes the stack as `x -> x/g`, stereo version `l r -> l/g r/g`
 
 - **Gain**. 128 = 1.0, 0 = 0.0
 
+### Dbgain
+
+Mono version changes the stack as `x -> x*g`, stereo version `l r -> l*g r/g`
+
+- **Decibels**. 128 = +40 dB (i.e. 100 x amplitude), 64 = neutral, 0 = -40 dB (i.e. 0.01 x amplitude)
+
 ### Crush
 
 Mono version changes the stack as `x -> e*int(x/e)` and the stereo version as `l r -> e*int(l/e) e*int(r/e)`, where `e=2**(-24*resolution)`
