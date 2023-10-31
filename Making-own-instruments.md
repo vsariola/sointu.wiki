@@ -41,14 +41,14 @@ Almost every unit has a mono version and a stereo version. In general, mono vers
 
 # Unit parameters and bytecode
 
-Each of the unit instructions take also parameters (e.g. "envelope" has stereo, attack, decay, sustain, release and gain). Stereo parameter is only a single bit, while most values are between 0 and 128. Unlike in typical assembly languages that CPUs consume, the instructions and the parameters of an instruction are not encoded in a single stream, but the sointu units (instructions) are encoded in two streams:
+Each of the unit instructions take also parameters (e.g. "envelope" has stereo, attack, decay, sustain, release and gain). Stereo parameter is only a single bit, while most values are between 0 and 128. Unlike in typical assembly languages that CPUs consume, the opcodes and the parameters (operands) of an instruction are not encoded in a single stream, but the sointu units (instructions) are encoded in two streams:
 
-1) Command stream, which has single bytes, telling the type of next unit
-2) Value stream, which contains variable number of bytes per unit, containing the parameters of a unit
+1) Opcode stream, which has single bytes, telling the type of next unit
+2) Operand stream, which contains variable number of bytes per unit, containing the parameters of a unit
 
-In sointu, the stereo bit is encoded in the least significant bit of the command stream, but all other parameters are in the value stream.
+In Sointu, the stereo bit is encoded in the least significant bit of the opcode stream, but all other parameters are in the operand stream.
 
-The instruction encodings are split into two streams, because this compresses better: for many units, values 0, 64, 128 are good "off/neutral/on" values, so grouping them into one stream compresses best.
+The reason to split the instructions into two streams, is that this compresses better: for many units, values 0, 64, 128 are good "off/neutral/on" values, so grouping them into one stream compresses best.
 
 In the compiled version of the song, the meaning of the bytes in the command stream depends on the patch: only units that are used at least once are included in the jump table of the virtual machine. Thus, a simple way to optimize the size of your patch is try to use as few different units as possible.
 
