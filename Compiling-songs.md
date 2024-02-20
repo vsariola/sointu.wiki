@@ -2,7 +2,7 @@ Once you have composed your song.yml, you need to first compile it into an .asm 
 
 ```
 sointu-compile -o . -arch=386 song.yml
-nasm -f win32 song.yml
+nasm -f win32 song.asm
 ```
 
 Note most 4k intros are 32-bit code (`-arch=386`) instead of 64-bit code (`-arch=amd64`), but Sointu defaults to platform architecture if the architecture is not explicitly defined. Thus, usually you want use the `-arch=386` and `-win32` parameters. This gives you a object file (.o on linux or .obj on Windows) that you need to link with your program.
