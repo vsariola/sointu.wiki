@@ -10,22 +10,6 @@ Here's a quick overview of the user interface.
 
 # Keyboard shortcuts
 
-| Key    | Effect                    |
-|--------|---------------------------|
-| <      | Octave down               |
-| >      | Octave up                 |
-| Space  | Toggle playing            |
-| F1     | Focus order editor        |
-| F2     | Focus track editor        |
-| F3     | Focus instrument editor   |
-| F5     | Play with cursor tracking |
-| F6     | Play without tracking     |
-| F8     | Stop playing              |
-| Ctrl-C | Copy                      |
-| Ctrl-V | Paste                     |
-| Ctrl-N | New song                  |
-| Ctrl-O | Open song                 |
-| Ctrl-S | Save song                 |
-| Ctrl-X | Cut                       |
-| Ctrl-Y | Redo                      |
-| Ctrl-Z | Undo                      |
+The default key bindings are documented in [keybindings.yaml](https://raw.githubusercontent.com/vsariola/sointu/refs/heads/master/tracker/gioui/keybindings.yaml).
+
+You can configure your own keybindings by making a copy of the keybindings.yaml in the Sointu configuration directory i.e. `os.UserConfigDir()/sointu/keybindings.yaml`. On Windows, that directory is `AppData/Roaming/Sointu`. See [here](https://pkg.go.dev/os#UserConfigDir) how to find os.UserConfigDir() on other platforms.
