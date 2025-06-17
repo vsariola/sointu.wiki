@@ -166,7 +166,7 @@ Mono version changes the stack as `x -> x/g`, stereo version `l r -> l/g r/g`
 
 ### Dbgain
 
-Mono version changes the stack as `x -> x*g`, stereo version `l r -> l*g r/g`
+Mono version changes the stack as `x -> x*g`, stereo version `l r -> l*g r*g`
 
 - **Decibels**. 128 = +40 dB (i.e. 100 x amplitude), 64 = neutral, 0 = -40 dB (i.e. 0.01 x amplitude)
 
