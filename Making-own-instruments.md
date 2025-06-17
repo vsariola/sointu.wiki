@@ -114,7 +114,7 @@ Can be targeted by a send to receive a signal from somewhere else in the patch. 
 
 ### In
 
-Reads and zeroes a global input/output port and pushes the value on stack. There are 8 global ports, numbered from 0-7: master L(eft), master R(ight), aux1 L, aux1 R, aux2 L, aux2 R, aux3 L, and aux3 R.
+Reads and zeroes a global input/output port and pushes the value on stack. There are 8 global ports, numbered from 0-7: master L(eft), master R(ight), aux1 L, aux1 R, aux2 L, aux2 R, aux3 L, and aux3 R. They are in this order in memory, so reading a stereo signal from `aux1 L` reads `aux1 L` and `aux1 R`, but reading a stereo signal from `aux1 R` reads `aux1 R` and `aux2 L`.
 
 ## Signal sinks
 
@@ -145,7 +145,7 @@ Adds the current signal to the master and aux1 outputs, then removes it from the
 
 ### Aux
 
-Adds the current signal to chosen global port (master, aux1, aux2 or aux3), then removes it from the stack.
+Adds the current signal to chosen global port, then removes it from the stack. There are 8 global ports, numbered from 0-7: master L(eft), master R(ight), aux1 L, aux1 R, aux2 L, aux2 R, aux3 L, and aux3 R. They are in this order in memory, so writing a stereo signal to `aux1 L` writes to `aux1 L` and `aux1 R`, but writing a stereo signal to `aux1 R` writes to `aux1 R` and `aux2 L`.
 
 - **Gain**. 128 = 1.0, 0 = 0.0
 - **Channel**. Global port, numbered from 0-7: master L(eft), master R(ight), aux1 L, aux1 R, aux2 L, aux2 R, aux3 L, and aux3 R.
