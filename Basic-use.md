@@ -10,7 +10,7 @@ Here's a quick overview of the user interface.
 
 # Keyboard shortcuts
 
-The default key bindings are documented in [keybindings.yml](https://raw.githubusercontent.com/vsariola/sointu/refs/heads/master/tracker/gioui/keybindings.yml).
+The default key bindings are documented in [keybindings.yml](https://raw.githubusercontent.com/vsariola/sointu/refs/heads/master/tracker/gioui/keybindings.go).
 
 Full list of possible actions that you can bind keys to can be seen in the [keybindings.go](https://github.com/vsariola/sointu/blob/f6bc5fffcdd03a4d26c69826d3f7789109b97733/tracker/gioui/keybindings.go#L89).
 
