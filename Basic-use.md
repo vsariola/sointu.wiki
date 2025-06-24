@@ -10,9 +10,9 @@ Here's a quick overview of the user interface.
 
 # Keyboard shortcuts
 
-The default key bindings are documented in [keybindings.yml](https://raw.githubusercontent.com/vsariola/sointu/refs/heads/master/tracker/gioui/keybindings.go).
+The default key bindings are documented in [keybindings.yml](https://raw.githubusercontent.com/vsariola/sointu/refs/heads/master/tracker/gioui/keybindings.yml).
 
-Full list of possible actions that you can bind keys to can be seen in the [keybindings.go](https://github.com/vsariola/sointu/blob/f6bc5fffcdd03a4d26c69826d3f7789109b97733/tracker/gioui/keybindings.go#L89).
+Full list of possible actions that you can bind keys to can be seen in the [keybindings.go](https://raw.githubusercontent.com/vsariola/sointu/refs/heads/master/tracker/gioui/keybindings.go).
 
 You can configure your own key bindings by making your own keybindings.yml in the Sointu configuration directory i.e. `os.UserConfigDir()/sointu/keybindings.yml`. On Windows, that location is `AppData/Roaming/sointu/keybindings.yml`. See [here](https://pkg.go.dev/os#UserConfigDir) how to find os.UserConfigDir() on other platforms.
 
