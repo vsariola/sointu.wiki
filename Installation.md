@@ -1,4 +1,4 @@
-**Note:** _If you plan to use Sointu to make music for 4k Windows intros, you probably should use the -native versions of the executables / DLLs. This is because they use the x87 assembler version of the virtual machine, mirroring the stack limitations of the compiled version of the virtual machine. In particular, the x87 virtual machine is limited to 8 signals on the signal stack_
+**Note:** _If you plan to use Sointu to make music for 4k Windows intros, you will probably need also the -native versions of the executables / DLLs. This is because they use the x87 assembler version of the virtual machine, mirroring the stack limitations of the compiled version of the virtual machine. In particular, the x87 virtual machine is limited to 8 signals on the signal stack. However, the non-native versions are nowadays a bit faster with the latest Go-compiler, so you might prefer them during while still composing the song._
 
 You can either 1) download the prebuilt release binaries from the
 [releases](https://github.com/vsariola/sointu/releases); or 2) download the
