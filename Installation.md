@@ -4,7 +4,9 @@ You can either:
 
  or
 
-  2) Download the prebuilt release binaries from the [releases](https://github.com/vsariola/sointu/releases). Then just run one of the executables or, in the case of the VST plugins library files, copy them wherever you keep you VST2 plugins.
+  2) Download the prebuilt release binaries from the [releases](https://github.com/vsariola/sointu/releases).
+
+Then just run one of the executables or, in the case of the VST plugins library files, copy them wherever you keep you VST2 plugins.
 
 The pre 1.0 version tags are mostly for reference: no backwards
 compatibility will be guaranteed while upgrading to a newer version.
