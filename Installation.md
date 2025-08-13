@@ -1,6 +1,6 @@
 You can either:
 
-  1) Download the latest build from the master branch from the [actions](https://github.com/vsariola/sointu/actions) (find workflow "Binaries" and scroll down for .zip files containing the artifacts. We are relatively disciplined in what gets merged to the master branch (all features live first in feature branches / pull requests), so this option is usually a perfectly safe. **Note:** You have to be logged into Github to download artifacts!
+  1) Download the latest build from the master branch from the [actions](https://github.com/vsariola/sointu/actions) (find workflow "Binaries" and scroll down for .zip files containing the artifacts. We are relatively disciplined in what gets merged to the master branch (all features live first in feature branches / pull requests), so this option is usually perfectly safe. **Note:** You have to be logged into Github to download artifacts!
 
  or
 
