@@ -41,7 +41,7 @@ Almost every unit has a mono version and a stereo version. In general, mono vers
 
 # Unit parameters and bytecode
 
-Each of the unit instructions take also parameters (e.g. "envelope" has stereo, attack, decay, sustain, release and gain). Stereo parameter is only a single bit, while most values are between 0 and 128. Unlike in typical assembly languages that CPUs consume, the opcodes and the parameters (operands) of an instruction are not encoded in a single stream, but the sointu units (instructions) are encoded in two streams:
+Each of the unit instructions take also parameters (e.g. "envelope" has stereo, attack, decay, sustain, release and gain). Stereo parameter is only a single bit, while most values are between 0 and 128. Unlike in typical machine code that CPUs consume, the opcodes and the parameters (operands) of an instruction are not encoded in a single stream, but the sointu units (instructions) are encoded in two streams:
 
 1) Opcode stream, which has single bytes, telling the type of next unit
 2) Operand stream, which contains variable number of bytes per unit, containing the parameters of a unit
