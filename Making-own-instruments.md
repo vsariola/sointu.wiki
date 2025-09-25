@@ -50,7 +50,7 @@ In Sointu, the stereo bit is encoded in the least significant bit of the opcode 
 
 The reason to split the instructions into two streams, is that this compresses better: for many units, values 0, 64, 128 are good "off/neutral/on" values, so grouping them into one stream compresses best.
 
-In the compiled version of the song, the meaning of the bytes in the command stream depends on the patch: only units that are used at least once are included in the jump table of the virtual machine. Thus, a simple way to optimize the size of your patch is try to use as few different units as possible.
+In the compiled version of the song, the meaning of the bytes in the opcode stream depends on the patch: only units that are used at least once are included in the jump table of the virtual machine. Thus, a simple way to optimize the size of your patch is try to use as few different units as possible.
 
 # Units
 
