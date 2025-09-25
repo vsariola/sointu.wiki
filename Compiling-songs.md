@@ -1,7 +1,7 @@
 Once you have composed your song.yml, you need to first compile it into an .asm file with sointu-compile, which can then be compiled with nasm into an object file. For example on Windows:
 
 ```
-sointu-compile -o . -arch=386 song.yml
+sointu-compile -arch=386 song.yml
 nasm -f win32 song.asm
 ```
 
