@@ -4,7 +4,7 @@ You can either:
 
  or
 
-  2) Download the prebuilt release binaries from the [releases](https://github.com/vsariola/sointu/releases).
+  2) Download the binaries tagged as releases from the [releases](https://github.com/vsariola/sointu/releases).
 
 Then just run one of the executables or, in the case of the VST plugins library files, copy them wherever you keep you VST2 plugins.
 
