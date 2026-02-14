@@ -25,3 +25,7 @@ However, you can fine tune this behavior under the instrument properties tab:
 # Controller binding
 
 You can bind MIDI controllers to specific parameters. With a unit parameter selected, choose menu option `Bind to controller` (or hit Ctrl+B); the parameter is bound to the controller in the next MIDI CC (control change) event.
+
+# Inputting notes
+
+If the "Input notes" option is enabled in the MIDI menu, incoming MIDI events are used to input notes at the position of the cursor in the tracker. In this case, the MIDI channel and velocity information are ignored.
