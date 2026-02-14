@@ -21,3 +21,7 @@ However, you can fine tune this behavior under the instrument properties tab:
 * If "Velocity" is enabled, it means this instrument does not receive the MIDI note number, but rather its velocity. Typically, such a "velocity" instrument is just `loadnote; send` modulating the main instruments gain. But you could also use this more creatively, e.g., modulating filter frequency.
 * If "No retrigger" is enabled, it means that if an incoming note/velocity has the exact same value as the previous one, the instrument is not retriggered. Useful for `loadnote; send` style instruments where there is no point retriggering with same value, and the useless retriggerings can be omitted to save a few bytes.
 * If "Ignore note off" is enabled, the instrument ignores note off events, to save a few bytes from the final data. Useful for instruments that have no `envelope` units or the sustain parameters of all `envelope` units are all 0s and thus note offs (releasing sustains) have no effect on the actual output.
+
+# Controller binding
+
+You can bind MIDI controllers to specific parameters. With a unit parameter selected, choose menu option `Bind to controller` (or hit Ctrl+B); the parameter is bound to the controller in the next MIDI CC (control change) event.
