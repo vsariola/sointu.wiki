@@ -3,4 +3,5 @@ This wiki is the user manual Sointu, a cross-architecture and cross-platform mod
 * [Installation](Installation)
 * [Basic use](Basic-use)
 * [Making own instruments](Making-own-instruments)
+* [Working with MIDI](Working-with-MIDI)
 * [Compiling songs](Compiling-songs)
