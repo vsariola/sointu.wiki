@@ -51,7 +51,7 @@ The values are laid out like this:
 
 Here's some sample code for accessing a sync value from the buffer:
 
-```
+```cpp
 int syncIndex = (currentSample >> 8) * SU_NUMSYNCS;
 int syncValue0 = syncBuf[syncIndex];
 int syncValue3 = syncBuf[syncIndex + 3];
