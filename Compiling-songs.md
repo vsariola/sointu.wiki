@@ -26,3 +26,33 @@ su_load_gmdls();
 ## Playback
 
 The buffer can now be played back using various platform specific mechanisms e.g. by using `mmsystem.h` or `dsound.h` on Windows, or `alsa/asoundlib.h` on Linux. See [examples/code/C](https://github.com/vsariola/sointu/tree/master/examples/code/C) for complete examples how to playback a song.
+
+## Reading song data in code
+
+Data from specific instruments can be read using the _sync buffer_.
+
+The sync buffer contains signals from `sync` modules placed on the instrument - one signal per voice. (So for example, if there is an instrument with one `sync` module and 3 voices, the sync buffer will have 3 different signals.)
+
+The sync buffer can be accessed via code using the extern variable `syncBuf`, like this:
+
+```cpp
+extern "C"
+{
+    float syncBuf[SU_SYNCBUFFER_LENGTH];
+}
+```
+
+For each signal, the sync buffer contains one value for every 256 samples.  
+The values are laid out like this:
+
+```
+[signal 0 sample 0, signal 1 sample 0, ... signal n sample 0, signal 0 sample 256, signal 1 sample 256, ...]
+```
+
+Here's some sample code for accessing a sync value from the buffer:
+
+```
+int syncIndex = (currentSample >> 8) * SU_NUMSYNCS;
+int syncValue0 = syncBuf[syncIndex];
+int syncValue3 = syncBuf[syncIndex + 3];
+```
