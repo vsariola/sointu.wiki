@@ -184,5 +184,7 @@ Mono version changes the stack as `x -> min(max(x,-1),1)` and the stereo version
 
 Mono version pushes g on stack, where g is a suitable gain for the signal. You can either MULP to compress the signal or SEND it to a GAIN somewhere else for compressor side-chaining. Stereo version push g g on stack, where g is calculated based on l^2 + r^2 signal i.e. the sum of energy of both left and right channels.
 
+### Sync
 
-
+Sends the top signal on the stack to the [Sync Buffer](https://github.com/vsariola/sointu/wiki/Compiling-songs#reading-song-data-in-code).  
+This doesn't consume the signal.
